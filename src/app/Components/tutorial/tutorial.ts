@@ -73,6 +73,18 @@ export class Tutorial {
           description: 'Move between pages in your app without reloading, using routes and links.',
           file: 'notes/5-routing/routing_learning.md',
         },
+        {
+          slug: 'http',
+          title: 'HTTP Client',
+          description: 'Talk to a server: load and add data with HttpClient, handle errors, show a loader, and add interceptors.',
+          file: 'notes/6-http-client/http_learning.md',
+        },
+        {
+          slug: 'rendering',
+          title: 'Server-side & Hybrid Rendering',
+          description: 'Where the HTML is built: in the browser (CSR), on the server (SSR), at build time (SSG), and how hydration brings it to life.',
+          file: 'notes/7-rendering/rendering_learning.md',
+        },
       ],
     },
     interview: {

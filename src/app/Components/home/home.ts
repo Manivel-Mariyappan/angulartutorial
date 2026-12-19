@@ -36,6 +36,8 @@ export class Home {
         { title: 'Directives', link: ['/tutorial', 'directives'] },
         { title: 'Dependency Injection', link: ['/tutorial', 'di'] },
         { title: 'Routing', link: ['/tutorial', 'routing'] },
+        { title: 'HTTP Client', link: ['/tutorial', 'http'] },
+        { title: 'Server-side & Hybrid Rendering', link: ['/tutorial', 'rendering'] },
       ],
     },
     {

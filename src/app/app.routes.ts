@@ -4,6 +4,8 @@ import { TemplateLearning } from './Components/template-learning/template-learni
 import { DirectiveLearning } from './Components/directive-learning/directive-learning';
 import { DiLearning } from './Components/di-learning/di-learning';
 import { RoutingLearning } from './Components/routing-learning/routing-learning';
+import { HttpLearning } from './Components/http-learning/http-learning';
+import { RenderingLearning } from './Components/rendering-learning/rendering-learning';
 
 export const routes: Routes = [
     {
@@ -25,6 +27,14 @@ export const routes: Routes = [
     {
         path: 'routing-learning',
         component: RoutingLearning
+    },
+    {
+        path: 'http-learning',
+        component: HttpLearning
+    },
+    {
+        path: 'rendering-learning',
+        component: RenderingLearning
     },
     // {
     //     path: 'tutorial',
