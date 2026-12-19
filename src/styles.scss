@@ -32,6 +32,27 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+// Android app: keep the content below the phone's status bar.
+.native {
+    --status-bar: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+
+    body {
+        padding-top: var(--status-bar);
+    }
+
+    .topbar,
+    .tutorial .nav-left {
+        top: var(--status-bar);
+    }
+}
+
+// Android app: downloads don't work inside the app, so hide those buttons.
+.native .card-download,
+.native a.download-all,
+.native a.download-one {
+    display: none !important;
+}
+
 ::selection {
     background: #ede9fe;
 }

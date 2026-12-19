@@ -1,0 +1,52 @@
+name: Build Android APK
+
+# Runs only when you start it: Actions tab → "Build Android APK" → Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write # to publish the APK on the Releases page
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - run: npm ci
+
+      - name: Build the Angular app
+        run: npx ng build
+
+      # Downloads don't work inside the app, so leave the big ZIP files out of the APK.
+      - name: Remove ZIP files
+        run: find dist/angulartutorial/browser -name '*.zip' -delete
+
+      - name: Copy the app into the Android project
+        run: npx cap sync android
+
+      - name: Build the APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publish on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk learning-notes.apk
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk learning-notes.apk \
+            --title "Learning Notes – Android app" \
+            --notes "Download learning-notes.apk on your Android phone and open it to install. It works offline."
