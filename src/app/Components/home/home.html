@@ -1,0 +1,32 @@
+<div class="home">
+  <section class="hero">
+    <h1>Angular Learning Notes</h1>
+    <p>Learn the basics, practice interview questions, and revise with visual notes, all in one place.</p>
+  </section>
+
+  <section class="cards">
+    @for (card of cards; track card.title) {
+      <article class="card">
+        <div class="card-icon">{{ card.icon }}</div>
+        <h2>{{ card.title }}</h2>
+        <p class="card-text">{{ card.description }}</p>
+
+        <ul class="card-list">
+          @for (item of card.items; track item.title) {
+            <li>
+              <a [routerLink]="item.link">{{ item.title }} <span>›</span></a>
+            </li>
+          }
+        </ul>
+
+        <a class="card-button" [routerLink]="card.link">{{ card.button }} →</a>
+
+        @if (card.download) {
+          <a class="card-download" [href]="card.download" download>
+            ⬇ Download all (ZIP)
+          </a>
+        }
+      </article>
+    }
+  </section>
+</div>

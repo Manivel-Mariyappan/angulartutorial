@@ -26,18 +26,49 @@ export const routes: Routes = [
         path: 'routing-learning',
         component: RoutingLearning
     },
+    // {
+    //     path: 'tutorial',
+    //     redirectTo: 'tutorial/components',
+    //     pathMatch: 'full'
+    // },
     {
-        path: 'tutorial',
-        redirectTo: 'tutorial/components',
+        path: 'tutorial/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'tutorial' }
+    },
+    {
+        path: 'interview',
+        redirectTo: 'interview/theory',
         pathMatch: 'full'
     },
     {
-        path: 'tutorial/:chapter',
-        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial)
+        path: 'interview/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'interview' }
+    },
+    {
+        path: 'rxjs',
+        redirectTo: 'rxjs/theory',
+        pathMatch: 'full'
+    },
+    {
+        path: 'javascript',
+        redirectTo: 'javascript/theory',
+        pathMatch: 'full'
+    },
+    {
+        path: 'javascript/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'javascript' }
+    },
+    {
+        path: 'rxjs/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'rxjs' }
     },
     {
         path: '',
-        redirectTo: 'comp-learning',
-        pathMatch: 'full'
+        title: 'Angular Learning Notes',
+        loadComponent: () => import('./Components/home/home').then((m) => m.Home)
     }
 ];

@@ -1,11 +1,12 @@
 <div class="tutorial">
   <!-- Left: chapters -->
   <aside class="nav-left">
-    <p class="nav-section">Learning Notes</p>
+    <a class="nav-home" routerLink="/">← Home</a>
+    <p class="nav-section">{{ sectionTitle }}</p>
     <ul class="nav-list">
       @for (chapter of chapters; track chapter.slug) {
         <li>
-          <a [routerLink]="['/tutorial', chapter.slug]" routerLinkActive="active">
+          <a [routerLink]="['/' + section, chapter.slug]" routerLinkActive="active">
             <span>{{ chapter.title }}</span>
             <span class="chevron">›</span>
           </a>

@@ -39,6 +39,17 @@
     padding: 2.5rem 1rem 2rem;
     border-right: 1px solid var(--border);
 
+    .nav-home {
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+
+      &:hover {
+        color: var(--accent);
+      }
+    }
+
     .nav-section {
       margin: 0 0 1rem;
       font-weight: 600;
@@ -170,6 +181,38 @@
         font-size: 0.85rem;
         line-height: 1.75;
       }
+    }
+
+    // Visual notes: images and download buttons
+    img {
+      display: block;
+      max-width: 100%;
+      margin: 1rem 0 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    a.download-all,
+    a.download-one {
+      display: inline-block;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    a.download-all {
+      padding: 0.6rem 1.1rem;
+      background: var(--accent);
+      color: #fff;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+
+    a.download-one {
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
     }
 
     // Definition / note boxes

@@ -8,8 +8,10 @@ import hljs from 'highlight.js/lib/core';
 import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import scss from 'highlight.js/lib/languages/scss';
+import javascript from 'highlight.js/lib/languages/javascript';
 
 hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('javascript', javascript); // also covers 'js'
 hljs.registerLanguage('xml', xml); // also covers 'html'
 hljs.registerLanguage('scss', scss);
 
@@ -37,38 +39,111 @@ export class Tutorial {
   private route: ActivatedRoute = inject(ActivatedRoute);
   private sanitizer: DomSanitizer = inject(DomSanitizer);
 
-  chapters: Chapter[] = [
-    {
-      slug: 'components',
-      title: 'Components',
-      description: 'The building blocks of an Angular app: selectors, styles, inputs, outputs and lifecycle.',
-      file: 'notes/1-components/comp_learing.md',
+  private sections: Record<string, { title: string; chapters: Chapter[] }> = {
+    tutorial: {
+      title: 'Learning Notes',
+      chapters: [
+        {
+          slug: 'components',
+          title: 'Components',
+          description: 'The building blocks of an Angular app: selectors, styles, inputs, outputs and lifecycle.',
+          file: 'notes/1-components/comp_learing.md',
+        },
+        {
+          slug: 'templates',
+          title: 'Templates',
+          description: 'Show data, handle user events and control what appears on the page.',
+          file: 'notes/2-templates/template_learning.md',
+        },
+        {
+          slug: 'directives',
+          title: 'Directives',
+          description: 'Add extra behavior to HTML elements, with built-in and custom directives.',
+          file: 'notes/3-directives/directive_learning.md',
+        },
+        {
+          slug: 'di',
+          title: 'Dependency Injection',
+          description: 'Share code and data between components with services.',
+          file: 'notes/4-dependency-injection/di_learning.md',
+        },
+        {
+          slug: 'routing',
+          title: 'Routing',
+          description: 'Move between pages in your app without reloading, using routes and links.',
+          file: 'notes/5-routing/routing_learning.md',
+        },
+      ],
     },
-    {
-      slug: 'templates',
-      title: 'Templates',
-      description: 'Show data, handle user events and control what appears on the page.',
-      file: 'notes/2-templates/template_learning.md',
+    interview: {
+      title: 'Interview Questions',
+      chapters: [
+        {
+          slug: 'theory',
+          title: 'Theory Questions',
+          description: '30 common Angular interview questions, with short answers and memory tricks.',
+          file: 'notes/interview/angular_interview_questions.md',
+        },
+        {
+          slug: 'coding',
+          title: 'Coding Questions',
+          description: 'Code you may be asked to write: communication, forms, pipes, directives, interceptors and guards.',
+          file: 'notes/interview/angular_coding_questions.md',
+        },
+        {
+          slug: 'visual',
+          title: 'Visual Notes',
+          description: 'All 30 questions as 10 hand-drawn note pages. View them here or download them all.',
+          file: 'notes/interview/angular_visual_notes.md',
+        },
+      ],
     },
-    {
-      slug: 'directives',
-      title: 'Directives',
-      description: 'Add extra behavior to HTML elements, with built-in and custom directives.',
-      file: 'notes/3-directives/directive_learning.md',
+    javascript: {
+      title: 'JavaScript',
+      chapters: [
+        {
+          slug: 'theory',
+          title: 'Theory Questions',
+          description: '24 core JavaScript topics with simple definitions and examples: data types, hoisting, closures, promises, event loop and more.',
+          file: 'notes/javascript/js_interview_questions.md',
+        },
+        {
+          slug: 'coding',
+          title: 'Coding Questions',
+          description: '7 common JavaScript programs you may be asked to write in an interview.',
+          file: 'notes/javascript/js_coding_questions.md',
+        },
+        {
+          slug: 'visual',
+          title: 'Visual Notes',
+          description: 'JavaScript as 19 hand-drawn note pages. View them here or download them all.',
+          file: 'notes/javascript/js_visual_notes.md',
+        },
+      ],
     },
-    {
-      slug: 'di',
-      title: 'Dependency Injection',
-      description: 'Share code and data between components with services.',
-      file: 'notes/4-dependency-injection/di_learning.md',
+    rxjs: {
+      title: 'RxJS Notes',
+      chapters: [
+        {
+          slug: 'theory',
+          title: 'Theory Questions',
+          description: 'RxJS basics and the most used operators, each with a simple definition, a diagram and a memory trick.',
+          file: 'notes/rxjs/rxjs_interview_questions.md',
+        },
+        {
+          slug: 'visual',
+          title: 'Visual Notes',
+          description: 'RxJS basics and the most used operators as 8 hand-drawn pages. View them here or download them all.',
+          file: 'notes/rxjs/rxjs_visual_notes.md',
+        },
+      ],
     },
-    {
-      slug: 'routing',
-      title: 'Routing',
-      description: 'Move between pages in your app without reloading, using routes and links.',
-      file: 'notes/5-routing/routing_learning.md',
-    },
-  ];
+  };
+
+  // Which section this page shows comes from the route's data: { section: 'tutorial' | 'interview' }.
+  section: string = this.route.snapshot.data['section'] ?? 'tutorial';
+  sectionTitle: string = this.sections[this.section].title;
+  chapters: Chapter[] = this.sections[this.section].chapters;
 
   current = signal<Chapter | null>(null);
   topics = signal<Topic[]>([]);
