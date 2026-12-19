@@ -1,4 +1,4 @@
-import { Component, HostListener, ViewEncapsulation, inject, signal } from '@angular/core';
+import { Component, HostListener, Signal, ViewEncapsulation, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
@@ -150,6 +150,17 @@ export class Tutorial {
         },
       ],
     },
+    web: {
+      title: 'Web Basics',
+      chapters: [
+        {
+          slug: 'visual',
+          title: 'Visual Notes',
+          description: 'Monolithic vs Microservices, JSON, Web Storage and API Errors as 4 hand-drawn pages. View them here or download them all.',
+          file: 'notes/web/web_visual_notes.md',
+        },
+      ],
+    },
   };
 
   // Which section this page shows comes from the route's data: { section: 'tutorial' | 'interview' }.
@@ -158,6 +169,10 @@ export class Tutorial {
   chapters: Chapter[] = this.sections[this.section].chapters;
 
   current = signal<Chapter | null>(null);
+  // Position of the open chapter, for "Chapter 2 of 7" and the Previous / Next buttons.
+  index: Signal<number> = computed(() => this.chapters.findIndex((c) => c.slug === this.current()?.slug));
+  prev: Signal<Chapter | null> = computed(() => this.chapters[this.index() - 1] ?? null);
+  next: Signal<Chapter | null> = computed(() => (this.index() >= 0 ? this.chapters[this.index() + 1] ?? null : null));
   topics = signal<Topic[]>([]);
   activeTopic = signal<string>('');
   html = signal<SafeHtml>('');

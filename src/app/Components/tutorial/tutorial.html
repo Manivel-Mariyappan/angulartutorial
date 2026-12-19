@@ -1,14 +1,19 @@
 <div class="tutorial">
   <!-- Left: chapters -->
   <aside class="nav-left">
-    <a class="nav-home" routerLink="/">← Home</a>
+    <a class="brand" routerLink="/">
+      <span class="brand-mark">A</span>
+      <span>Learning Notes</span>
+    </a>
+    <a class="nav-home" routerLink="/">← All topics</a>
+
     <p class="nav-section">{{ sectionTitle }}</p>
     <ul class="nav-list">
-      @for (chapter of chapters; track chapter.slug) {
+      @for (chapter of chapters; track chapter.slug; let i = $index) {
         <li>
           <a [routerLink]="['/' + section, chapter.slug]" routerLinkActive="active">
+            <span class="num">{{ i + 1 }}</span>
             <span>{{ chapter.title }}</span>
-            <span class="chevron">›</span>
           </a>
         </li>
       }
@@ -22,11 +27,31 @@
     } @else {
       @if (current(); as chapter) {
         <section class="hero">
+          <span class="crumb">{{ sectionTitle }} · {{ index() + 1 }} of {{ chapters.length }}</span>
           <h1>{{ chapter.title }}</h1>
           <p>{{ chapter.description }}</p>
         </section>
       }
       <article class="doc-content" [innerHTML]="html()" (click)="onContentClick($event)"></article>
+
+      @if (html() && (prev() || next())) {
+        <nav class="pager">
+          @if (prev(); as p) {
+            <a class="pager-link" [routerLink]="['/' + section, p.slug]">
+              <small>← Previous</small>
+              <span>{{ p.title }}</span>
+            </a>
+          } @else {
+            <span></span>
+          }
+          @if (next(); as n) {
+            <a class="pager-link next" [routerLink]="['/' + section, n.slug]">
+              <small>Next →</small>
+              <span>{{ n.title }}</span>
+            </a>
+          }
+        </nav>
+      }
     }
   </main>
 

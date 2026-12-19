@@ -4,18 +4,12 @@
 .tutorial {
   @include meta.load-css('highlight.js/styles/github');
 
-  --accent: #c2185b;
-  --border: #e4e4e7;
-  --muted: #52525b;
-  --text: #18181b;
-  --soft: #f4f4f5;
-
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 280px;
+  grid-template-columns: 260px minmax(0, 1fr) 260px;
   min-height: 100vh;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: 0.97rem;
 
   // Global styles.scss makes p red (!important) and h1 blue: reset them here only.
   p,
@@ -36,101 +30,166 @@
     top: 0;
     height: 100vh;
     overflow-y: auto;
-    padding: 2.5rem 1rem 2rem;
+    padding: 1.5rem 1rem 2rem;
+    background: var(--soft);
     border-right: 1px solid var(--border);
+  }
 
-    .nav-home {
-      display: inline-block;
-      margin-bottom: 1.25rem;
-      color: var(--muted);
-      font-size: 0.85rem;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0.5rem 1.5rem;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--grad);
+    color: #fff;
+    font-weight: 800;
+  }
+
+  .nav-home {
+    display: block;
+    margin: 0 0.5rem 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  .nav-section {
+    margin: 0 0.5rem 0.6rem;
+    color: var(--muted) !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.6rem;
+      margin-bottom: 2px;
+      border-radius: 10px;
+      color: #334155;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      transition: background 0.15s;
 
       &:hover {
+        background: #eef2f7;
+      }
+
+      &.active {
+        background: var(--surface);
         color: var(--accent);
+        font-weight: 600;
+        box-shadow: var(--shadow-sm), 0 0 0 1px var(--border);
+
+        .num {
+          background: var(--grad);
+          color: #fff;
+        }
       }
     }
 
-    .nav-section {
-      margin: 0 0 1rem;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .nav-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-left: 1px solid var(--border);
-
-      a {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-left: -1px;
-        padding: 0.55rem 0.5rem 0.55rem 1rem;
-        border-left: 2px solid transparent;
-        color: var(--muted);
-        font-size: 0.9rem;
-
-        &:hover {
-          color: var(--text);
-        }
-
-        &.active {
-          color: var(--accent);
-          border-left-color: var(--accent);
-        }
-      }
-
-      .chevron {
-        font-size: 1.1rem;
-        line-height: 1;
-      }
+    .num {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
     }
   }
 
   // ---------- Middle ----------
   .doc {
     width: 100%;
-    max-width: 720px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 2rem 2rem 6rem;
+    padding: 2.5rem 2rem 6rem;
   }
 
   .hero {
-    padding: 2rem 2.25rem;
-    margin-bottom: 1.5rem;
-    background: var(--soft);
-    border-radius: 16px;
+    position: relative;
+    padding: 2.25rem 2.25rem 2rem;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    border: 1px solid #ede9fe;
+    border-radius: 20px;
+    background:
+      radial-gradient(28rem 12rem at 100% 0%, rgba(124, 58, 237, 0.14), transparent 70%),
+      radial-gradient(22rem 10rem at 0% 100%, rgba(219, 39, 119, 0.1), transparent 70%),
+      var(--accent-soft);
 
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: 2.25rem;
+    .crumb {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+      font-size: 0.8rem;
       font-weight: 600;
     }
 
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
     p {
+      max-width: 520px;
       margin: 0;
-      max-width: 420px;
-      color: var(--muted) !important;
+      color: #475569 !important;
       line-height: 1.6;
     }
   }
 
   .doc-content {
-    line-height: 1.7;
+    line-height: 1.75;
 
     h2 {
-      margin: 3rem 0 1rem;
-      font-size: 1.85rem;
-      font-weight: 500;
+      margin: 3.5rem 0 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       scroll-margin-top: 24px;
     }
 
+    > h2:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
     h3 {
-      margin: 2rem 0 0.75rem;
-      font-size: 1.25rem;
-      font-weight: 500;
+      margin: 2rem 0 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 650;
       scroll-margin-top: 24px;
     }
 
@@ -138,47 +197,57 @@
       margin: 0.75rem 0;
     }
 
-    ul {
+    ul,
+    ol {
       padding-left: 1.25rem;
     }
 
     li {
       margin: 0.35rem 0;
+
+      &::marker {
+        color: var(--accent);
+      }
     }
 
     a {
       color: var(--accent);
+      font-weight: 500;
     }
 
     // Inline code
     :not(pre) > code {
-      padding: 0.1rem 0.3rem;
-      border-radius: 4px;
-      background: #fdf2f8;
-      color: var(--accent);
-      font-size: 0.875em;
+      padding: 0.12rem 0.4rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: #6d28d9;
+      font-family: var(--font-mono);
+      font-size: 0.85em;
     }
 
     // File name lines like **parent.ts**
     p > strong:only-child {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.85rem;
-      font-weight: 500;
+      display: inline-block;
+      margin-top: 0.5rem;
       color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
     }
 
-    // Code blocks: light with a thin border
+    // Code blocks
     pre.code-block {
-      margin: 1rem 0 1.5rem;
+      margin: 0.75rem 0 1.5rem;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
+      border-radius: 12px;
+      background: var(--soft);
 
       code.hljs {
         display: block;
-        padding: 1.25rem 1rem;
+        padding: 1.1rem 1.25rem;
         background: transparent;
-        font-size: 0.85rem;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
         line-height: 1.75;
       }
     }
@@ -187,41 +256,47 @@
     img {
       display: block;
       max-width: 100%;
-      margin: 1rem 0 0.5rem;
+      margin: 1rem 0 0.75rem;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
     }
 
     a.download-all,
     a.download-one {
-      display: inline-block;
-      border-radius: 8px;
-      font-weight: 500;
-    }
-
-    a.download-all {
-      padding: 0.6rem 1.1rem;
-      background: var(--accent);
-      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.15s;
 
       &:hover {
-        opacity: 0.9;
+        transform: translateY(-1px);
       }
     }
 
+    a.download-all {
+      padding: 0.65rem 1.2rem;
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 10px 24px -12px rgba(124, 58, 237, 0.8);
+    }
+
     a.download-one {
-      padding: 0.3rem 0.75rem;
+      padding: 0.35rem 0.8rem;
       border: 1px solid var(--border);
+      background: var(--surface);
       font-size: 0.85rem;
     }
 
     // Definition / note boxes
     blockquote {
       margin: 1rem 0;
-      padding: 0.85rem 1.1rem;
-      background: var(--soft);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
+      padding: 0.9rem 1.15rem;
+      border: 1px solid #ede9fe;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      background: var(--accent-soft);
 
       p {
         margin: 0;
@@ -230,20 +305,71 @@
 
     // Tables
     table {
-      margin: 1rem 0;
-      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      font-size: 0.92rem;
 
       th,
       td {
-        padding: 0.6rem 0.9rem;
+        padding: 0.65rem 0.9rem;
         border-bottom: 1px solid var(--border);
         vertical-align: top;
         text-align: left;
       }
 
       th {
+        background: var(--soft);
         font-weight: 600;
-        border-bottom-width: 2px;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  // Previous / Next
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 4rem;
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    small {
+      color: var(--muted);
+    }
+
+    span {
+      font-weight: 600;
+    }
+
+    &.next {
+      grid-column: 2;
+      text-align: right;
+    }
+
+    &:hover {
+      border-color: #c4b5fd;
+      box-shadow: var(--shadow-md);
+
+      span {
+        color: var(--accent);
       }
     }
   }
@@ -258,60 +384,105 @@
 
     .toc-title {
       margin: 0 0 0.75rem;
-      font-size: 1.2rem;
-      font-weight: 500;
+      color: var(--muted) !important;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .toc-list {
-      list-style: none;
-      margin: 0 0 1rem;
+      margin: 0 0 1.25rem;
       padding: 0;
+      list-style: none;
+      border-left: 2px solid var(--border);
 
       a {
         display: block;
-        padding: 0.45rem 0 0.45rem 1rem;
-        border-left: 1px solid var(--border);
+        margin-left: -2px;
+        padding: 0.4rem 0 0.4rem 1rem;
+        border-left: 2px solid transparent;
         color: var(--muted);
         font-size: 0.85rem;
+        line-height: 1.4;
 
         &:hover {
           color: var(--text);
         }
 
         &.active {
+          border-left-color: var(--accent);
           color: var(--accent);
-          border-left: 2px solid var(--accent);
-          padding-left: calc(1rem - 1px);
+          font-weight: 600;
         }
       }
     }
 
     .back-top {
-      display: inline-block;
-      padding-left: 0.25rem;
-      color: var(--text);
-      font-size: 0.85rem;
+      color: var(--muted);
+      font-size: 0.82rem;
       font-weight: 500;
+
+      &:hover {
+        color: var(--accent);
+      }
     }
   }
 
   // ---------- Smaller screens ----------
-  @media (max-width: 1100px) {
-    grid-template-columns: 220px minmax(0, 1fr);
+  @media (max-width: 1150px) {
+    grid-template-columns: 240px minmax(0, 1fr);
 
     .nav-right {
       display: none;
     }
   }
 
-  @media (max-width: 720px) {
-    grid-template-columns: 1fr;
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
 
+    // Chapters become one row of chips you can swipe
     .nav-left {
-      position: static;
+      position: sticky;
+      z-index: 5;
       height: auto;
+      padding: 0.75rem 1rem;
       border-right: none;
       border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      margin: 0 0 0.6rem;
+    }
+
+    .nav-home,
+    .nav-section {
+      display: none;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      a {
+        margin: 0;
+        white-space: nowrap;
+      }
+    }
+
+    .doc {
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    .doc-content table {
+      display: block;
+      overflow-x: auto;
+    }
+
+    .hero {
+      padding: 1.5rem;
     }
   }
 }

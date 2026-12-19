@@ -1,32 +1,81 @@
 <div class="home">
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="brand" routerLink="/">
+      <span class="brand-mark">A</span>
+      <span>Learning Notes</span>
+    </a>
+    <nav class="topnav">
+      @for (card of cards; track card.title) {
+        <a [routerLink]="card.link">{{ card.short }}</a>
+      }
+    </nav>
+  </header>
+
+  <!-- Hero -->
   <section class="hero">
-    <h1>Angular Learning Notes</h1>
-    <p>Learn the basics, practice interview questions, and revise with visual notes, all in one place.</p>
+    <span class="eyebrow">Angular · JavaScript · RxJS · Web</span>
+    <h1>Learn it simply.<br /><span class="gradient">Remember it visually.</span></h1>
+    <p class="lead">
+      Short definitions, small examples, interview questions and hand-drawn notes, all in one place.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary-grad" routerLink="/tutorial/components">Start learning →</a>
+      <a class="btn btn-ghost" routerLink="/interview/theory">Interview prep</a>
+    </div>
+
+    <ul class="stats">
+      @for (stat of stats; track stat.label) {
+        <li>
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </li>
+      }
+    </ul>
   </section>
 
-  <section class="cards">
-    @for (card of cards; track card.title) {
-      <article class="card">
-        <div class="card-icon">{{ card.icon }}</div>
-        <h2>{{ card.title }}</h2>
-        <p class="card-text">{{ card.description }}</p>
+  <!-- Cards -->
+  <section class="explore">
+    <div class="section-head">
+      <h2>Explore the notes</h2>
+      <p>Pick a topic. Every page has a definition, an example and a memory trick.</p>
+    </div>
 
-        <ul class="card-list">
-          @for (item of card.items; track item.title) {
-            <li>
-              <a [routerLink]="item.link">{{ item.title }} <span>›</span></a>
-            </li>
-          }
-        </ul>
+    <div class="cards">
+      @for (card of cards; track card.title) {
+        <article class="card" [style.--tint]="card.color">
+          <div class="card-top">
+            <div class="card-icon">{{ card.icon }}</div>
+            <span class="card-tag">{{ card.tag }}</span>
+          </div>
 
-        <a class="card-button" [routerLink]="card.link">{{ card.button }} →</a>
+          <h3>{{ card.title }}</h3>
+          <p class="card-text">{{ card.description }}</p>
 
-        @if (card.download) {
-          <a class="card-download" [href]="card.download" download>
-            ⬇ Download all (ZIP)
-          </a>
-        }
-      </article>
-    }
+          <ul class="card-list">
+            @for (item of card.items; track item.title) {
+              <li>
+                <a [routerLink]="item.link">
+                  <span>{{ item.title }}</span>
+                  <span class="arrow">→</span>
+                </a>
+              </li>
+            }
+          </ul>
+
+          <div class="card-actions">
+            <a class="card-button" [routerLink]="card.link">{{ card.button }}</a>
+            @if (card.download) {
+              <a class="card-download" [href]="card.download" download title="Download all pages (ZIP)">
+                ⬇ ZIP
+              </a>
+            }
+          </div>
+        </article>
+      }
+    </div>
   </section>
+
+  <footer class="foot">Learn → Practice → Understand → Build → Grow</footer>
 </div>

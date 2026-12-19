@@ -77,6 +77,16 @@ export const routes: Routes = [
         data: { section: 'rxjs' }
     },
     {
+        path: 'web',
+        redirectTo: 'web/visual',
+        pathMatch: 'full'
+    },
+    {
+        path: 'web/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'web' }
+    },
+    {
         path: '',
         title: 'Angular Learning Notes',
         loadComponent: () => import('./Components/home/home').then((m) => m.Home)
