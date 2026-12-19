@@ -1,3 +1,38 @@
 import { Routes } from '@angular/router';
+import { CompLearning } from './Components/comp-learning/comp-learning';
+import { TemplateLearning } from './Components/template-learning/template-learning';
+import { DirectiveLearning } from './Components/directive-learning/directive-learning';
+import { DiLearning } from './Components/di-learning/di-learning';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path: 'comp-learning',
+        component: CompLearning
+    },
+    {
+        path: 'template-learning',
+        component: TemplateLearning
+    },
+    {
+        path: 'directive-learning',
+        component: DirectiveLearning
+    },
+    {
+        path: 'di-learning',
+        component: DiLearning
+    },
+    {
+        path: 'tutorial',
+        redirectTo: 'tutorial/components',
+        pathMatch: 'full'
+    },
+    {
+        path: 'tutorial/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial)
+    },
+    {
+        path: '',
+        redirectTo: 'comp-learning',
+        pathMatch: 'full'
+    }
+];

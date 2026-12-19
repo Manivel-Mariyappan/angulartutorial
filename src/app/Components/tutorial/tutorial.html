@@ -1,0 +1,52 @@
+<div class="tutorial">
+  <!-- Left: chapters -->
+  <aside class="nav-left">
+    <p class="nav-section">Learning Notes</p>
+    <ul class="nav-list">
+      @for (chapter of chapters; track chapter.slug) {
+        <li>
+          <a [routerLink]="['/tutorial', chapter.slug]" routerLinkActive="active">
+            <span>{{ chapter.title }}</span>
+            <span class="chevron">›</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </aside>
+
+  <!-- Middle: content -->
+  <main class="doc">
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    } @else {
+      @if (current(); as chapter) {
+        <section class="hero">
+          <h1>{{ chapter.title }}</h1>
+          <p>{{ chapter.description }}</p>
+        </section>
+      }
+      <article class="doc-content" [innerHTML]="html()" (click)="onContentClick($event)"></article>
+    }
+  </main>
+
+  <!-- Right: on this page -->
+  <aside class="nav-right">
+    @if (topics().length) {
+      <p class="toc-title">On this page</p>
+      <ul class="toc-list">
+        @for (topic of topics(); track topic.id) {
+          <li>
+            <a
+              [href]="'#' + topic.id"
+              [class.active]="activeTopic() === topic.id"
+              (click)="scrollTo(topic.id, $event)"
+            >
+              {{ topic.title }}
+            </a>
+          </li>
+        }
+      </ul>
+      <a class="back-top" href="#" (click)="backToTop($event)">↑ Back to the top</a>
+    }
+  </aside>
+</div>

@@ -1,0 +1,156 @@
+import { Component, HostListener, ViewEncapsulation, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { Marked } from 'marked';
+import { gfmHeadingId } from 'marked-gfm-heading-id';
+import hljs from 'highlight.js/lib/core';
+import typescript from 'highlight.js/lib/languages/typescript';
+import xml from 'highlight.js/lib/languages/xml';
+import scss from 'highlight.js/lib/languages/scss';
+
+hljs.registerLanguage('typescript', typescript);
+hljs.registerLanguage('xml', xml); // also covers 'html'
+hljs.registerLanguage('scss', scss);
+
+interface Chapter {
+  slug: string;
+  title: string;
+  description: string;
+  file: string;
+}
+
+interface Topic {
+  id: string;
+  title: string;
+}
+
+@Component({
+  selector: 'app-tutorial',
+  imports: [RouterLink, RouterLinkActive],
+  templateUrl: './tutorial.html',
+  styleUrl: './tutorial.scss',
+  encapsulation: ViewEncapsulation.None,
+})
+export class Tutorial {
+  private http: HttpClient = inject(HttpClient);
+  private route: ActivatedRoute = inject(ActivatedRoute);
+  private sanitizer: DomSanitizer = inject(DomSanitizer);
+
+  chapters: Chapter[] = [
+    {
+      slug: 'components',
+      title: 'Components',
+      description: 'The building blocks of an Angular app: selectors, styles, inputs, outputs and lifecycle.',
+      file: 'notes/1-components/comp_learing.md',
+    },
+    {
+      slug: 'templates',
+      title: 'Templates',
+      description: 'Show data, handle user events and control what appears on the page.',
+      file: 'notes/2-templates/template_learning.md',
+    },
+    {
+      slug: 'directives',
+      title: 'Directives',
+      description: 'Add extra behavior to HTML elements, with built-in and custom directives.',
+      file: 'notes/3-directives/directive_learning.md',
+    },
+    {
+      slug: 'di',
+      title: 'Dependency Injection',
+      description: 'Share code and data between components with services.',
+      file: 'notes/4-dependency-injection/di_learning.md',
+    },
+  ];
+
+  current = signal<Chapter | null>(null);
+  topics = signal<Topic[]>([]);
+  activeTopic = signal<string>('');
+  html = signal<SafeHtml>('');
+  error = signal<string>('');
+
+  private marked: Marked = new Marked(gfmHeadingId(), {
+    renderer: {
+      code({ text, lang }): string {
+        const language: string = lang && hljs.getLanguage(lang) ? lang : 'plaintext';
+        const code: string =
+          language === 'plaintext'
+            ? text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            : hljs.highlight(text, { language }).value;
+        return `<pre class="code-block"><code class="hljs language-${language}">${code}</code></pre>`;
+      },
+    },
+  });
+
+  constructor() {
+    this.route.paramMap.subscribe((params) => {
+      const chapter: Chapter | undefined = this.chapters.find((c) => c.slug === params.get('chapter'));
+      this.current.set(chapter ?? null);
+      if (!chapter) {
+        this.html.set('');
+        this.topics.set([]);
+        this.error.set('Chapter not found.');
+        return;
+      }
+      this.load(chapter);
+    });
+  }
+
+  private load(chapter: Chapter): void {
+    this.error.set('');
+    this.http.get(chapter.file, { responseType: 'text' }).subscribe({
+      next: (md: string) => {
+        const doc: Document = new DOMParser().parseFromString(this.marked.parse(md, { async: false }), 'text/html');
+
+        // Each md file is wrapped in a <table>: Topics | content. Keep only the content;
+        // the "On this page" list shows the topics instead.
+        const cells: NodeListOf<HTMLTableCellElement> = doc.querySelectorAll('body > table:first-child > tbody > tr > td');
+        const content: HTMLElement = cells.length === 2 ? cells[1] : doc.body;
+
+        const topics: Topic[] = Array.from(content.querySelectorAll('h2')).map((h) => ({
+          id: h.id,
+          title: h.textContent ?? '',
+        }));
+        this.topics.set(topics);
+        this.activeTopic.set(topics[0]?.id ?? '');
+        // Trusted: it comes only from our own md files. Without this, Angular strips the
+        // heading ids, and the "On this page" links have nothing to scroll to.
+        this.html.set(this.sanitizer.bypassSecurityTrustHtml(content.innerHTML));
+        window.scrollTo(0, 0);
+      },
+      error: () => this.error.set('Could not load ' + chapter.file),
+    });
+  }
+
+  // Highlight the topic you are reading in "On this page".
+  @HostListener('window:scroll')
+  onScroll(): void {
+    let active: string = this.topics()[0]?.id ?? '';
+    for (const topic of this.topics()) {
+      const el: HTMLElement | null = document.getElementById(topic.id);
+      if (el && el.getBoundingClientRect().top <= 120) {
+        active = topic.id;
+      }
+    }
+    this.activeTopic.set(active);
+  }
+
+  scrollTo(id: string, event?: Event): void {
+    event?.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  backToTop(event: Event): void {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Links like "#selector" inside the content would leave the page because of <base href="/">.
+  onContentClick(event: MouseEvent): void {
+    const href: string | null = (event.target as HTMLElement).closest('a')?.getAttribute('href') ?? null;
+    if (href && href.startsWith('#')) {
+      this.scrollTo(decodeURIComponent(href.slice(1)), event);
+    }
+  }
+}

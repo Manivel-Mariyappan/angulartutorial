@@ -1,0 +1,274 @@
+@use 'sass:meta';
+
+// ViewEncapsulation.None: every rule must stay under .tutorial
+.tutorial {
+  @include meta.load-css('highlight.js/styles/github');
+
+  --accent: #c2185b;
+  --border: #e4e4e7;
+  --muted: #52525b;
+  --text: #18181b;
+  --soft: #f4f4f5;
+
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 280px;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.95rem;
+
+  // Global styles.scss makes p red (!important) and h1 blue: reset them here only.
+  p,
+  h1,
+  li,
+  td,
+  th {
+    color: inherit !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  // ---------- Left nav ----------
+  .nav-left {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2.5rem 1rem 2rem;
+    border-right: 1px solid var(--border);
+
+    .nav-section {
+      margin: 0 0 1rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid var(--border);
+
+      a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-left: -1px;
+        padding: 0.55rem 0.5rem 0.55rem 1rem;
+        border-left: 2px solid transparent;
+        color: var(--muted);
+        font-size: 0.9rem;
+
+        &:hover {
+          color: var(--text);
+        }
+
+        &.active {
+          color: var(--accent);
+          border-left-color: var(--accent);
+        }
+      }
+
+      .chevron {
+        font-size: 1.1rem;
+        line-height: 1;
+      }
+    }
+  }
+
+  // ---------- Middle ----------
+  .doc {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2rem 2rem 6rem;
+  }
+
+  .hero {
+    padding: 2rem 2.25rem;
+    margin-bottom: 1.5rem;
+    background: var(--soft);
+    border-radius: 16px;
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 2.25rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      max-width: 420px;
+      color: var(--muted) !important;
+      line-height: 1.6;
+    }
+  }
+
+  .doc-content {
+    line-height: 1.7;
+
+    h2 {
+      margin: 3rem 0 1rem;
+      font-size: 1.85rem;
+      font-weight: 500;
+      scroll-margin-top: 24px;
+    }
+
+    h3 {
+      margin: 2rem 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+      scroll-margin-top: 24px;
+    }
+
+    p {
+      margin: 0.75rem 0;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin: 0.35rem 0;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    // Inline code
+    :not(pre) > code {
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+      background: #fdf2f8;
+      color: var(--accent);
+      font-size: 0.875em;
+    }
+
+    // File name lines like **parent.ts**
+    p > strong:only-child {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    // Code blocks: light with a thin border
+    pre.code-block {
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+
+      code.hljs {
+        display: block;
+        padding: 1.25rem 1rem;
+        background: transparent;
+        font-size: 0.85rem;
+        line-height: 1.75;
+      }
+    }
+
+    // Definition / note boxes
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.85rem 1.1rem;
+      background: var(--soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+
+      p {
+        margin: 0;
+      }
+    }
+
+    // Tables
+    table {
+      margin: 1rem 0;
+      border-collapse: collapse;
+
+      th,
+      td {
+        padding: 0.6rem 0.9rem;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        text-align: left;
+      }
+
+      th {
+        font-weight: 600;
+        border-bottom-width: 2px;
+      }
+    }
+  }
+
+  // ---------- Right nav ----------
+  .nav-right {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 2.5rem 1.5rem 2rem 1rem;
+
+    .toc-title {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+
+      a {
+        display: block;
+        padding: 0.45rem 0 0.45rem 1rem;
+        border-left: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+
+        &:hover {
+          color: var(--text);
+        }
+
+        &.active {
+          color: var(--accent);
+          border-left: 2px solid var(--accent);
+          padding-left: calc(1rem - 1px);
+        }
+      }
+    }
+
+    .back-top {
+      display: inline-block;
+      padding-left: 0.25rem;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+  }
+
+  // ---------- Smaller screens ----------
+  @media (max-width: 1100px) {
+    grid-template-columns: 220px minmax(0, 1fr);
+
+    .nav-right {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+
+    .nav-left {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+  }
+}
