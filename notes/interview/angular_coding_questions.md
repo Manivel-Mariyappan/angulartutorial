@@ -2,7 +2,7 @@
 
 ## 1. Parent to Child Communication
 
-<p><a class="download-one" href="interview-notes/coding/code-1.png" download="angular-coding-1.png">⬇ Download code screenshot 1</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-1.webp" download="angular-coding-1.webp">⬇ Download code screenshot 1</a></p>
 
 Pass data from the parent to the child with `@Input()`.
 
@@ -42,7 +42,7 @@ export class ChildComponent {
 
 ## 2. Child to Parent Communication
 
-<p><a class="download-one" href="interview-notes/coding/code-2.png" download="angular-coding-2.png">⬇ Download code screenshot 2</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-2.webp" download="angular-coding-2.webp">⬇ Download code screenshot 2</a></p>
 
 Send data from the child to the parent with `@Output()` and `EventEmitter`.
 
@@ -88,7 +88,7 @@ export class ChildComponent {
 
 ## 3. Communication Between Two Unrelated Components
 
-<p><a class="download-one" href="interview-notes/coding/code-3.png" download="angular-coding-3.png">⬇ Download code screenshot 3</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-3.webp" download="angular-coding-3.webp">⬇ Download code screenshot 3</a></p>
 
 Share data with a service and a `BehaviorSubject`.
 
@@ -153,7 +153,7 @@ export class ComponentB implements OnInit {
 
 ## 4. Template-Driven Form
 
-<p><a class="download-one" href="interview-notes/coding/code-4.png" download="angular-coding-4.png">⬇ Download code screenshot 4</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-4.webp" download="angular-coding-4.webp">⬇ Download code screenshot 4</a></p>
 
 A login form with validation written in the HTML template.
 
@@ -206,7 +206,7 @@ export class LoginComponent {
 
 ## 5. Reactive Form
 
-<p><a class="download-one" href="interview-notes/coding/code-5.png" download="angular-coding-5.png">⬇ Download code screenshot 5</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-5.webp" download="angular-coding-5.webp">⬇ Download code screenshot 5</a></p>
 
 The same login form, with the form structure and validation in the TypeScript class.
 
@@ -268,7 +268,7 @@ export class FormComponent {
 
 ## 6. Pure Pipe vs Impure Pipe
 
-<p><a class="download-one" href="interview-notes/coding/code-6.png" download="angular-coding-6.png">⬇ Download code screenshot 6</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-6.webp" download="angular-coding-6.webp">⬇ Download code screenshot 6</a></p>
 
 - **Pure pipe**: the default. Runs only when the input reference changes. Best for performance.
 - **Impure pipe**: runs on every change detection cycle, even if the input reference doesn't change. Useful with mutable data (like arrays being updated).
@@ -332,7 +332,7 @@ export class FruitComponent {
 
 ## 7. Custom Directive
 
-<p><a class="download-one" href="interview-notes/coding/code-7.png" download="angular-coding-7.png">⬇ Download code screenshot 7</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-7.webp" download="angular-coding-7.webp">⬇ Download code screenshot 7</a></p>
 
 Directives are used to manipulate the DOM, change element appearance or behavior, or add structural changes to the template.
 
@@ -353,7 +353,7 @@ export class RedTextDirective {
 
 ## 8. HttpInterceptor
 
-<p><a class="download-one" href="interview-notes/coding/code-8.png" download="angular-coding-8.png">⬇ Download code screenshot 8</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-8.webp" download="angular-coding-8.webp">⬇ Download code screenshot 8</a></p>
 
 Used to intercept and modify HTTP requests or responses globally, before they reach the server or the component. Common uses:
 
@@ -398,7 +398,7 @@ export class SimpleInterceptor implements HttpInterceptor {
 
 ## 9. canActivate Route Guard
 
-<p><a class="download-one" href="interview-notes/coding/code-9.png" download="angular-coding-9.png">⬇ Download code screenshot 9</a></p>
+<p><a class="download-one" href="interview-notes/coding/code-9.webp" download="angular-coding-9.webp">⬇ Download code screenshot 9</a></p>
 
 `canActivate` is a route guard used to control access to certain routes based on a condition (e.g., user authentication).
 
