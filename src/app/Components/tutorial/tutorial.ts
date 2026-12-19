@@ -62,6 +62,12 @@ export class Tutorial {
       description: 'Share code and data between components with services.',
       file: 'notes/4-dependency-injection/di_learning.md',
     },
+    {
+      slug: 'routing',
+      title: 'Routing',
+      description: 'Move between pages in your app without reloading, using routes and links.',
+      file: 'notes/5-routing/routing_learning.md',
+    },
   ];
 
   current = signal<Chapter | null>(null);
@@ -99,6 +105,8 @@ export class Tutorial {
 
   private load(chapter: Chapter): void {
     this.error.set('');
+    this.html.set('');
+    this.topics.set([]);
     this.http.get(chapter.file, { responseType: 'text' }).subscribe({
       next: (md: string) => {
         const doc: Document = new DOMParser().parseFromString(this.marked.parse(md, { async: false }), 'text/html');
@@ -119,7 +127,8 @@ export class Tutorial {
         this.html.set(this.sanitizer.bypassSecurityTrustHtml(content.innerHTML));
         window.scrollTo(0, 0);
       },
-      error: () => this.error.set('Could not load ' + chapter.file),
+      error: () =>
+        this.error.set('Could not load ' + chapter.file + '. If you just added this file, restart ng serve.'),
     });
   }
 

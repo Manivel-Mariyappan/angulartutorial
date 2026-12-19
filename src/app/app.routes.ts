@@ -3,6 +3,7 @@ import { CompLearning } from './Components/comp-learning/comp-learning';
 import { TemplateLearning } from './Components/template-learning/template-learning';
 import { DirectiveLearning } from './Components/directive-learning/directive-learning';
 import { DiLearning } from './Components/di-learning/di-learning';
+import { RoutingLearning } from './Components/routing-learning/routing-learning';
 
 export const routes: Routes = [
     {
@@ -20,6 +21,10 @@ export const routes: Routes = [
     {
         path: 'di-learning',
         component: DiLearning
+    },
+    {
+        path: 'routing-learning',
+        component: RoutingLearning
     },
     {
         path: 'tutorial',
