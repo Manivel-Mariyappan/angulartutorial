@@ -33,7 +33,7 @@ interface Stat {
 })
 export class Home {
   stats: Stat[] = [
-    { value: '7', label: 'Angular chapters' },
+    { value: '8', label: 'Angular chapters' },
     { value: '70+', label: 'Interview questions' },
     { value: '41', label: 'Hand-drawn pages' },
   ];
@@ -112,7 +112,7 @@ export class Home {
       icon: 'logos/tutorial.svg',
       title: 'Tutorial',
       short: 'Tutorial',
-      tag: '7 chapters',
+      tag: '8 chapters',
       color: '#6366f1',
       description: 'Learn Angular step by step, with simple definitions and examples.',
       button: 'Start learning',
@@ -125,6 +125,7 @@ export class Home {
         { title: 'Routing', link: ['/tutorial', 'routing'] },
         { title: 'HTTP Client', link: ['/tutorial', 'http'] },
         { title: 'Server-side & Hybrid Rendering', link: ['/tutorial', 'rendering'] },
+        { title: 'Forms', link: ['/tutorial', 'forms'] },
       ],
     },
     {

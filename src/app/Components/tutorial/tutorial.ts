@@ -88,6 +88,12 @@ export class Tutorial {
           description: 'Where the HTML is built: in the browser (CSR), on the server (SSR), at build time (SSG), and how hydration brings it to life.',
           file: 'notes/7-rendering/rendering_learning.md',
         },
+        {
+          slug: 'forms',
+          title: 'Forms',
+          description: 'Collect and check user input: template-driven and reactive forms, validators, error messages, custom validators and FormArray.',
+          file: 'notes/8-forms/forms_learning.md',
+        },
       ],
     },
     interview: {
