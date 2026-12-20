@@ -315,6 +315,22 @@
       background: #fff;
     }
 
+    // Inside the Android app the PDF viewer does not work, so show a short message instead
+    .app-only {
+      display: none;
+    }
+
+    .native & {
+      iframe.pdf-viewer,
+      .web-only {
+        display: none;
+      }
+
+      .app-only {
+        display: block;
+      }
+    }
+
     // Definition / note boxes
     blockquote {
       margin: 1rem 0;
@@ -500,7 +516,7 @@
 
       a {
         margin: 0;
-        height: 36px;
+        height: 40px;
         padding: 0 0.8rem 0 0.4rem;
         border: 1px solid var(--border);
         border-radius: 999px;
