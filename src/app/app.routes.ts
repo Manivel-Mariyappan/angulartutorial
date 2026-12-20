@@ -77,6 +77,36 @@ export const routes: Routes = [
         data: { section: 'rxjs' }
     },
     {
+        path: 'html',
+        redirectTo: 'html/theory',
+        pathMatch: 'full'
+    },
+    {
+        path: 'html/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'html' }
+    },
+    {
+        path: 'css',
+        redirectTo: 'css/theory',
+        pathMatch: 'full'
+    },
+    {
+        path: 'css/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'css' }
+    },
+    {
+        path: 'bootstrap',
+        redirectTo: 'bootstrap/path',
+        pathMatch: 'full'
+    },
+    {
+        path: 'bootstrap/:chapter',
+        loadComponent: () => import('./Components/tutorial/tutorial').then((m) => m.Tutorial),
+        data: { section: 'bootstrap' }
+    },
+    {
         path: 'web',
         redirectTo: 'web/visual',
         pathMatch: 'full'

@@ -2,9 +2,9 @@
   min-height: 100vh;
   color: var(--text);
   background:
-    radial-gradient(60rem 30rem at 85% -10%, rgba(124, 58, 237, 0.12), transparent 60%),
-    radial-gradient(50rem 26rem at -10% 10%, rgba(219, 39, 119, 0.1), transparent 60%),
-    var(--soft);
+    radial-gradient(60rem 30rem at 85% -10%, color-mix(in srgb, var(--accent-2) 18%, transparent), transparent 60%),
+    radial-gradient(50rem 26rem at -10% 10%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+    var(--bg);
 }
 
 // Global styles.scss makes p red (!important) and h1 blue: reset them here only.
@@ -23,13 +23,14 @@ a {
   top: 0;
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.85rem max(1.5rem, calc((100% - 1160px) / 2));
-  background: rgba(248, 250, 252, 0.75);
+  gap: 0.75rem 1.5rem;
+  padding: 0.85rem max(1.25rem, calc((100% - 1160px) / 2));
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+  border-bottom: 1px solid var(--border);
 }
 
 .brand {
@@ -54,7 +55,9 @@ a {
 .topnav {
   display: flex;
   gap: 0.25rem;
+  margin-left: auto;
   overflow-x: auto;
+  scrollbar-width: none;
 
   a {
     padding: 0.45rem 0.8rem;
@@ -66,7 +69,7 @@ a {
 
     &:hover {
       color: var(--text);
-      background: rgba(15, 23, 42, 0.05);
+      background: var(--surface-2);
     }
   }
 }
@@ -75,16 +78,17 @@ a {
 .hero {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 5rem 1.5rem 3.5rem;
+  padding: 5rem 1.25rem 3.5rem;
   text-align: center;
 
   .eyebrow {
     display: inline-block;
+    max-width: 100%;
     padding: 0.35rem 0.9rem;
     margin-bottom: 1.5rem;
-    border: 1px solid #ddd6fe;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.7);
+    background: var(--surface);
     color: var(--accent);
     font-size: 0.8rem;
     font-weight: 600;
@@ -136,7 +140,7 @@ a {
 .btn-primary-grad {
   background: var(--grad);
   color: #fff;
-  box-shadow: 0 10px 24px -10px rgba(124, 58, 237, 0.7);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--accent-2) 70%, transparent);
 
   &:hover {
     color: #fff;
@@ -144,7 +148,7 @@ a {
 }
 
 .btn-ghost {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
   box-shadow: var(--shadow-sm);
@@ -180,7 +184,7 @@ a {
 .explore {
   max-width: 1160px;
   margin: 0 auto;
-  padding: 1rem 1.5rem 4rem;
+  padding: 1rem 1.25rem 4rem;
 }
 
 .section-head {
@@ -205,6 +209,7 @@ a {
   gap: 1.25rem;
 }
 
+// Bootstrap is loaded app-wide and also has a .card class, so set every value this card needs.
 .card {
   --tint: var(--accent);
 
@@ -213,6 +218,7 @@ a {
   flex-direction: column;
   padding: 1.5rem;
   overflow: hidden;
+  color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -230,7 +236,7 @@ a {
 
   &:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--tint) 35%, var(--border));
+    border-color: color-mix(in srgb, var(--tint) 40%, var(--border));
     box-shadow: var(--shadow-md);
   }
 
@@ -262,14 +268,18 @@ a {
   width: 46px;
   height: 46px;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--tint) 12%, #fff);
-  font-size: 1.4rem;
+  background: color-mix(in srgb, var(--tint) 14%, var(--surface));
+
+  img {
+    width: 28px;
+    height: 28px;
+  }
 }
 
 .card-tag {
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--tint) 10%, #fff);
+  background: color-mix(in srgb, var(--tint) 12%, var(--surface));
   color: var(--tint);
   font-size: 0.75rem;
   font-weight: 600;
@@ -299,7 +309,7 @@ a {
     }
 
     &:hover {
-      background: color-mix(in srgb, var(--tint) 8%, #fff);
+      background: color-mix(in srgb, var(--tint) 10%, var(--surface));
       color: var(--tint);
 
       .arrow {
@@ -347,22 +357,58 @@ a {
 }
 
 .foot {
-  padding: 2rem 1.5rem 3rem;
+  padding: 2rem 1.25rem 3rem;
   color: var(--muted);
   font-size: 0.85rem;
   text-align: center;
 }
 
+// ---------- Phones and small tablets ----------
 @media (max-width: 720px) {
+  // Top bar: brand and theme button on the first row, links scroll sideways on the second.
+  .topbar {
+    padding: 0.75rem 1rem;
+  }
+
   .topnav {
-    display: none;
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-bottom: 0.15rem;
   }
 
   .hero {
-    padding-top: 3rem;
+    padding: 2.75rem 1rem 2.25rem;
   }
 
+  .hero-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  // Three stats in a row instead of wrapping
   .stats {
-    gap: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+    text-align: center;
+
+    strong {
+      font-size: 1.45rem;
+    }
+
+    span {
+      font-size: 0.75rem;
+      line-height: 1.3;
+    }
+  }
+
+  .explore {
+    padding: 0.5rem 1rem 3rem;
+  }
+
+  .card {
+    padding: 1.25rem;
   }
 }

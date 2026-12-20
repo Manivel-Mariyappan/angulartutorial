@@ -3,17 +3,20 @@ import { HttpClient } from '@angular/common/http';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
 import { Marked } from 'marked';
+import { ThemeToggle } from '../../theme-toggle/theme-toggle';
 import { gfmHeadingId } from 'marked-gfm-heading-id';
 import hljs from 'highlight.js/lib/core';
 import typescript from 'highlight.js/lib/languages/typescript';
 import xml from 'highlight.js/lib/languages/xml';
 import scss from 'highlight.js/lib/languages/scss';
 import javascript from 'highlight.js/lib/languages/javascript';
+import css from 'highlight.js/lib/languages/css';
 
 hljs.registerLanguage('typescript', typescript);
 hljs.registerLanguage('javascript', javascript); // also covers 'js'
 hljs.registerLanguage('xml', xml); // also covers 'html'
 hljs.registerLanguage('scss', scss);
+hljs.registerLanguage('css', css);
 
 interface Chapter {
   slug: string;
@@ -29,7 +32,7 @@ interface Topic {
 
 @Component({
   selector: 'app-tutorial',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, ThemeToggle],
   templateUrl: './tutorial.html',
   styleUrl: './tutorial.scss',
   encapsulation: ViewEncapsulation.None,
@@ -147,6 +150,39 @@ export class Tutorial {
           title: 'Visual Notes',
           description: 'RxJS basics and the most used operators as 8 hand-drawn pages. View them here or download them all.',
           file: 'notes/rxjs/rxjs_visual_notes.md',
+        },
+      ],
+    },
+    html: {
+      title: 'HTML Interview Questions',
+      chapters: [
+        {
+          slug: 'theory',
+          title: 'Theory Questions',
+          description: '8 common HTML interview questions: HTML5 vs HTML4, semantic elements, inline vs block, meta tags, attributes and the DOM.',
+          file: 'notes/html/html_interview_questions.md',
+        },
+      ],
+    },
+    css: {
+      title: 'CSS Interview Questions',
+      chapters: [
+        {
+          slug: 'theory',
+          title: 'Theory Questions',
+          description: '17 common CSS interview questions: styling methods, box model, selectors, positioning, Flexbox, media queries, units, SCSS and the viewport.',
+          file: 'notes/css/css_interview_questions.md',
+        },
+      ],
+    },
+    bootstrap: {
+      title: 'Bootstrap 5.3',
+      chapters: [
+        {
+          slug: 'path',
+          title: 'Learning Path',
+          description: 'The Bootstrap 5.3 learning path as a PDF. View it here or download it.',
+          file: 'notes/bootstrap/bootstrap_learning_path.md',
         },
       ],
     },
