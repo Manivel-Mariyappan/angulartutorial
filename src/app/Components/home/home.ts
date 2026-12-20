@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeToggle } from '../../theme-toggle/theme-toggle';
 
@@ -32,6 +32,17 @@ interface Stat {
   styleUrl: './home.scss',
 })
 export class Home {
+  // Phone menu: open or closed (the links are hidden until the button is tapped)
+  menuOpen = signal<boolean>(false);
+
+  toggleMenu(): void {
+    this.menuOpen.update((open: boolean) => !open);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
   stats: Stat[] = [
     { value: '8', label: 'Angular chapters' },
     { value: '70+', label: 'Interview questions' },

@@ -52,6 +52,18 @@ a {
   font-weight: 800;
 }
 
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+// Hamburger button: only on phones
+.menu-btn {
+  display: none;
+}
+
 .topnav {
   display: flex;
   gap: 0.25rem;
@@ -370,11 +382,50 @@ a {
     padding: 0.75rem 1rem;
   }
 
+  .top-actions {
+    order: 0;
+  }
+
+  .menu-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  // Links are hidden until the menu button is tapped. Then they show as a panel under the top bar.
   .topnav {
+    display: none;
     order: 3;
+    flex-direction: column;
     flex-basis: 100%;
+    gap: 0.35rem;
     margin-left: 0;
-    padding-bottom: 0.15rem;
+    padding: 0.5rem 0 0.25rem;
+    overflow: visible;
+
+    &.open {
+      display: flex;
+    }
+
+    a {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 0.95rem;
+    }
   }
 
   .hero {
